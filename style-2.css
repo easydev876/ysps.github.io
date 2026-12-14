@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f3f5f8;color:#17223b}
+header{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;background:#14285a;color:#fff;padding:8px 12px}
+header small{margin-left:auto}
+button,input,select{font:inherit;min-height:44px;padding:8px 12px;border:1px solid #c9d0dc;border-radius:8px;background:#fff;color:inherit;max-width:100%}
+button{cursor:pointer}
+header button{background:none;border:0;color:#fff;font-size:1.3rem}
+.main{background:#14285a;border-color:#14285a;color:#fff}
+.del{color:#a32d2d}
+nav{position:fixed;z-index:3;top:60px;bottom:0;left:0;width:220px;background:#fff;border-right:1px solid #dde2ea;padding:8px;overflow:auto;transform:translateX(-100%)}
+body.open nav{transform:none}
+nav button{display:block;width:100%;text-align:left;border:0;margin:2px 0}
+nav button.on{background:#e3f4f1;color:#0b6b60;font-weight:600}
+main{padding:12px;max-width:1000px;margin:auto}
+h1{font-size:1.4rem;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #dde2ea;border-radius:12px;padding:12px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.stats .card{margin:0;border-top:4px solid #12877a}
+.stats b{display:block;font-size:1.4rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bar>input,.bar>select{flex:1 1 140px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #e3e7ee}
+td input{width:80px}
+dialog{width:min(560px,94vw);border:0;border-radius:12px;padding:16px}
+dialog::backdrop{background:#0008}
+label{display:block;margin:8px 0;font-size:.9rem}
+label input,label select{display:block;width:100%;margin-top:2px}
+#toast{position:fixed;bottom:12px;left:12px;right:12px;z-index:9;padding:12px;border-radius:8px;background:#0b6b60;color:#fff;text-align:center;display:none}
+#toast.bad{background:#a32d2d}
+#print{display:none}
+@media(max-width:640px){
+ .list tr:first-child{display:none}
+ .list tr{display:block;border:1px solid #dde2ea;border-radius:10px;margin:8px 0;padding:4px}
+ .list td{display:flex;justify-content:space-between;gap:8px;border:0;padding:4px 8px}
+ .list td::before{content:attr(data-h);color:#5c6780}
+}
+@media(min-width:900px){nav{transform:none}main{margin-left:220px}body.open nav{transform:translateX(-100%)}body.open main{margin-left:auto}}
+@media print{body>*{display:none!important}body>#print{display:block!important}}
